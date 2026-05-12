@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Первая Помощь (CMS)</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+      <div class="container header-inner">
+      <a class="brand" href="#">First Aid <span class="beta-badge">BETA</span></a>
+      <div class="header-controls">
+        <input id="search" placeholder="Find article..." aria-label="Search">
+        <button id="btn-new" class="btn">Editor</button>
+        <button id="export-btn" class="btn">Export</button>
+        <label class="btn" for="import-file">Import</label>
+        <input id="import-file" type="file" accept="application/json" style="display:none">
+        <a class="btn ghost" href="../01/index.html">Learn more</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="app container">
+    <aside class="sidebar">
+      <nav>
+        <ul id="article-list"></ul>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <!-- HOMEPAGE -->
+      <section id="home" class="home">
+        <div class="hero">
+          <div class="hero-left">
+            <h1>Online journal about first aid in emergencies</h1>
+            <p class="lead">Short practical instructions, step-by-step guides and tips — concise, clear and visual.</p>
+            <p><a class="btn primary" id="goto-articles">Go to articles</a></p>
+          </div>
+          <div class="hero-right">
+            <div class="search-box">
+              <label>Article Search</label>
+              <input onchange="document.getElementById('search').value=this.value;document.getElementById('search').dispatchEvent(new Event('input'))" placeholder="Search by titles and tags">
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURED / Top articles (centered) -->
+        <section id="featured" class="featured-section">
+          <h2 style="text-align:center;margin-top:18px">Top articles — what matters now</h2>
+          <div id="featured-grid" class="featured-grid"></div>
+        </section>
+
+        <section class="about">
+          <h2>About the project</h2>
+          <p>This project is an online journal with short instructions for first aid, clear checklists and illustrations.</p>
+        </section>
+      </section>
+
+      <!-- EDITOR (hidden by default) -->
+      <div id="editor" class="editor hidden">
+        <h2 id="editor-title">New article</h2>
+        <label>Title<br><input id="input-title" type="text"></label>
+        <label>Excerpt<br><input id="input-excerpt" type="text"></label>
+        <label>Tags (comma-separated)<br><input id="input-tags" type="text"></label>
+        <label>Image (optional)<br><input id="input-image" type="file" accept="image/*"></label>
+        <div id="input-image-preview-wrap" style="margin-top:8px;display:none">
+          <img id="input-image-preview" src="" alt="preview" style="max-width:160px;border-radius:8px;display:block;margin-bottom:6px">
+          <button id="remove-image-btn" class="btn">Remove image</button>
+        </div>
+        <label style="display:block;margin-top:8px"><input id="input-featured" type="checkbox"> Feature on homepage</label>
+        <label>Text (Markdown)<br><textarea id="input-md" rows="12"></textarea></label>
+        <div class="editor-actions">
+          <button id="save-article" class="btn primary">Save</button>
+          <button id="cancel-edit" class="btn">Cancel</button>
+        </div>
+      </div>
+
+      <!-- ARTICLE VIEW (hidden) -->
+      <div id="article-view" class="article-view hidden">
+        <div class="article-header">
+          <h1 id="view-title">Select or create an article</h1>
+          <div class="view-controls">
+            <button id="back-home" class="btn">Back to home</button>
+            <button id="edit-article" class="btn">Edit</button>
+            <button id="delete-article" class="btn">Delete</button>
+          </div>
+        </div>
+        <div id="view-meta" class="meta"></div>
+        <img id="view-image" class="featured" src="" alt="" style="display:none">
+        <article id="view-content"></article>
+      </div>
+
+      <!-- Literature / References -->
+      <section id="literature" class="container literature">
+        <h3>Literature and sources</h3>
+        <ul>
+          <li><a href="#">First aid manual — source A</a></li>
+          <li><a href="#">Ministry of Health — recommendations</a></li>
+          <li><a href="#">Articles and clinical protocols</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">© 2026 — First Aid — Beta (local CMS)</div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
